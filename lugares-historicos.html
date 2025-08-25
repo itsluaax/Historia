@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="stylesheet" href="stiles2.css">
+    <meta charset="UTF-8">
+    <title>Lugares Históricos de San Lorenzo</title>
+    <style>
+:root {
+  --accent: hsl(207, 64%, 55%); /* azul principal */
+  --accent-2: #4f5a77;          /* azul grisáceo */
+  --bg-light: #f9f9f9;
+  --bg-dark: #ffffff;
+  --text-dark: #2c3e50;
+  --text-muted: #555;
+}
+
+/* Reset básico */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.7;
+  background: var(--bg-light);
+  color: var(--text-dark);
+  padding: 40px 20px;
+}
+
+/* Títulos principales */
+h1 {
+  text-align: center;
+  font-size: 2.6rem;
+  color: var(--accent-2);
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+  position: relative;
+}
+h1::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: var(--accent);
+  margin: 14px auto 0;
+  border-radius: 10px;
+}
+
+/* Subtítulos */
+h2 {
+  color: var(--accent-2);
+  font-size: 1.6rem;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+/* Sección de lugares históricos */
+.lugar {
+  background: var(--bg-dark);
+  border-radius: 18px;
+  padding: 24px;
+  margin: 0 auto 40px;
+  max-width: 900px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.lugar:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 36px rgba(0,0,0,0.12);
+}
+
+/* Imágenes */
+.imagen {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  margin: 16px 0 20px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+/* Párrafos */
+.lugar p {
+  color: var(--text-muted);
+  text-align: justify;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* Botón (por si querés agregar enlaces) */
+.btn {
+  display: block;
+  margin: 22px auto 0;
+  padding: 12px 28px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 999px;
+  text-decoration: none;
+  width: fit-content;
+  transition: transform .2s ease, background .25s ease;
+}
+.btn:hover {
+  background: var(--accent-2);
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .menu-icono { display:block; }
+
+  /* Menú lateral fijo */
+  .menu { position: relative; z-index: 1200; }
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: -260px;                 /* oculto */
+    width: 260px;
+    height: 100vh;
+    background: rgba(0,0,0,.95);
+    padding: 28px 20px;
+    border-right: 1px solid rgba(255,255,255,.08);
+    transition: left .3s ease;
+    z-index: 1300;
+  }
+  .navbar ul { flex-direction: column; gap: 18px; }
+  #menu:checked ~ .navbar { left: 0; }
+
+  /* Overlay a pantalla completa */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease;
+    z-index: 1100;
+  }
+
+  /* Contenido desplazable cuando el menú está abierto */
+  .page { transition: transform .3s ease; will-change: transform; }
+
+  /* Preferencia: usar :has() cuando está disponible */
+  @supports selector(body:has(#menu:checked)) {
+    body:has(#menu:checked) .page { transform: translateX(260px); }
+    body:has(#menu:checked) .overlay { opacity: 1; pointer-events: auto; }
+    body:has(#menu:checked) { overflow: hidden; }
+  }
+
+  /* Fallback para navegadores sin :has() (activado vía JS) */
+  body.menu-open .page { transform: translateX(260px); }
+  body.menu-open .overlay { opacity: 1; pointer-events: auto; }
+  body.menu-open { overflow: hidden; }
+}
+
+    </style>
+</head>
+<body>
+
+    <h1>Lugares Históricos de San Lorenzo - Paraguay</h1>
+
+    <div class="lugar">
+        <h2>Catedral de San Lorenzo</h2>
+        <img src="images/Catedral de San Lorenzo.jpeg" alt="Fachada de la Catedral de San Lorenzo" class="imagen">
+        <p>
+            La Catedral de San Lorenzo es un símbolo destacado de la ciudad, con un estilo neogótico único en Paraguay.
+            Su construcción comenzó a principios del siglo XX y concluyó luego de aproximadamente cincuenta años.
+            Está situada en el centro de la ciudad, rodeada por plazas y calles emblemáticas. Además, su reconocido estilo
+            arquitectónico atrae tanto a devotos como a visitantes interesados en su belleza y singularidad.
+        </p>
+    </div>
+
+    <div class="lugar">
+        <h2>Interior de la Catedral</h2>
+        <img src="images/Interior Catedral San Lorenzo.jpeg" alt="Interior de la Catedral de San Lorenzo" class="imagen">
+        <p>
+            El interior de la catedral refleja su carácter sacro y su propósito como espacio espiritual de gran importancia.
+            Aquí se celebran liturgias, procesiones y actos religiosos que congregan a la comunidad, especialmente durante
+            festividades como el 10 de agosto, día de San Lorenzo Mártir.
+        </p>
+    </div>
+
+    <div class="lugar">
+        <h2>Capilla Cue (sitio histórico)</h2>
+        <img src="images/CAPILLA CUE.jpeg" alt="Capilla Cue" class="imagen">
+        <p>
+            Aunque la estructura original ya no existe, el lugar conocido como Capilla Cue es considerado el punto donde comenzó
+            la historia religiosa de San Lorenzo. Allí los jesuitas establecieron una pequeña capilla que sirvió como centro espiritual
+            en los primeros tiempos del asentamiento.
+            La Capilla Cue es el lugar donde estuvo la capilla jesuita original de la actual ciudad de San Lorenzo, Paraguay. El nombre "Capilla Cue" es una expresión en guaraní que significa "donde hubo una capilla". Tras la expulsión de los jesuitas, el lugar fue fundado como pueblo en 1775 por el Capitán Agustín Fernando de Pinedo, quien fijó la fecha de fundación el 10 de agosto, día de San Lorenzo. 
+        </p>
+    </div>
+
+    <div class="lugar">
+        <h2>Estación del Ferrocarril</h2>
+        <img src="images/estacion.jpeg" alt="Estación del Ferrocarril" class="imagen">
+        <p>
+            La antigua estación del ferrocarril de San Lorenzo fue parte del histórico sistema ferroviario del Paraguay, uno de los primeros
+            de Sudamérica. Aunque hoy en día ya no funciona como estación activa, el edificio aún se conserva y representa una parte fundamental
+            del desarrollo urbano e industrial de la ciudad. 
+            La antigua estación de tren de San Lorenzo funcionó entre 1894 y 1936, conectando la ciudad con Asunción, y hoy es el sitio de un centro cultural municipal en la esquina de las calles Defensores del Chaco y España. El edificio que allí se construyó posteriormente es la actual Municipalidad de San Lorenzo. 
+      </p>
+    </div>
+
+    <div class="lugar">
+        <h2>Tren Lechero</h2>
+        <img src="images/TREN LECHERO SL.webp" alt="Tren Lechero" class="imagen">
+        <p>
+            El conocido Tren Lechero y la que fuera su estación, ubicada en España y Defensores del Chaco de la zona centro de San Lorenzo, fue inaugurado el 9 de agosto de 1894, en víspera de las fiestas patronales del pueblo. Parte del patrimonio histórico y cultural luego de décadas está siendo recuperado.
+            María Stella Meyer de González, María del Carmen Sánchez, Luis Verón, Olavo Ferreiro y Silvio Avalos Sánchez, ciudadanos comprometidos con la cultura y la difusión de la historia de la ciudad de San Lorenzo trabajaron juntamente con la Municipalidad en la recuperación de los restos del tren lechero y de la exestación. La exestación del Trencito de San Lorenzo fue reconstruido у convertido en Centro Cultural.
+            El grupo de pobladores también colaboró de cerca en el proyecto de construcción de la réplica de la locomotora del Tren Lechero que era de fabricación norteamericana. Las obras de adecuación del vagón-biblioteca y construcción de la locomotora estuvieron a cargo de Martín Ariel Rodríguez.
+            Por decreto del 13 de noviembre de 1890, el gobierno nacional concedió a dicha empresa la prolongación de las vías hasta San Lorenzo del Campo Grande. El "Trencito de San Lorenzo", como se lo llamaba comúnmente, fue inaugurado el 9 de agosto de 1894, en vísperas de las fiestas patronales del pueblo.
+        </p>
+    </div>
+
+    <div class="lugar">
+        <h2>Universidad Nacional de Asunción (Campus en San Lorenzo)</h2>
+        <img src="images/FIUNA.jpeg" alt="Campus de la Universidad Nacional de Asunción en San Lorenzo" class="imagen">
+        <p>
+            El campus principal de la Universidad Nacional de Asunción, fundado en 1889, es otro de los emblemas históricos
+            de San Lorenzo. Su instalación transformó la ciudad en la hoy conocida “Ciudad Universitaria”, atrayendo
+            a miles de estudiantes de todo el país y marcando un antes y un después en su desarrollo educativo, cultural
+            y económico.
+        </p>
+    </div>
+
+    <div class="lugar">
+        <h2>Plaza Cerro Corá</h2>
+        <img src="images/plaza cerro.jpeg" alt="Plaza Cerro Corá" class="imagen">
+        <p>
+            La Plaza Cerro Corá es uno de los espacios públicos más antiguos y tradicionales de San Lorenzo. En ella se llevan a cabo actividades
+            culturales, cívicas y religiosas. Es un lugar de encuentro para los sanlorenzanos y un reflejo del espíritu comunitario de la ciudad.
+        </p>
+    </div>
+    
+    <div class="lugar">
+        <h2>Municipalidad de San Lorenzo</h2>
+        <img src="images/MUNICIPALIDAD 3.jpeg" alt="Municipalidad de San Lorenzo" class="imagen">
+       </div>
+        <p>
+            El edificio de la Municipalidad de San Lorenzo, aunque ha sido remodelado en varias ocasiones, es un símbolo de la administración
+            local desde tiempos antiguos. Representa el crecimiento institucional de la ciudad desde su fundación como villa.
+        </p>
+    </div>
+
+</body>
+</html></div>
